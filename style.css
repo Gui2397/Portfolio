@@ -1,3 +1,6 @@
+/* ==========================================================
+   Variables
+   ========================================================== */
 :root {
     /* Text */
     --text-primary: #1a1a1a;
@@ -30,17 +33,18 @@
     --container-width: 110.4rem;
 }
 
-/* CSS Reset */
+/* ==========================================================
+   Reset and base (mobile-first: these are the PHONE styles)
+   ========================================================== */
 *, *::before, *::after {
     padding: 0;
     margin: 0;
     box-sizing: border-box;
-    scroll-behavior: smooth;
 }
 
-/* Root */
 html {
     font-size: 62.5%;
+    scroll-behavior: smooth;
 }
 
 body {
@@ -48,33 +52,44 @@ body {
     font-size: 1.6rem;
 }
 
-.header-inner, .hero-container, .about-container, .skills-container, .projects-container, .contact-container{
+section {
+    padding: 4.8rem 0;
+}
+
+/* Shared container */
+.header-inner,
+.hero-container,
+.about-container,
+.skills-container,
+.projects-container,
+.contact-container {
     width: 100%;
     max-width: var(--container-width);
     margin: 0 auto;
-    padding: 0 3.2rem;
+    padding: 0 2rem;
 }
-/* Header */
+
+/* ==========================================================
+   Header and navigation
+   ========================================================== */
 header {
     width: 100%;
     border-bottom: 1px solid var(--border-strong);
 }
 
 .header-inner {
-    height: 7.2rem;
     display: flex;
     justify-content: space-between;
-    padding: 0 2.5rem;
     align-items: center;
+    flex-wrap: wrap;
+    min-height: 7.2rem;
+    padding-block: 1rem;
 }
 
 h1 {
     color: var(--text-primary);
     font-size: 2rem;
-}
-
-h2 {
-    margin-top: 4.2rem;
+    line-height: 1.3;
 }
 
 nav {
@@ -82,16 +97,15 @@ nav {
     padding: 1rem 0;
 }
 
-
-nav ul{
+nav ul {
     display: flex;
     align-items: center;
-    gap: 0.8rem; /* space between pills */
+    gap: 0.8rem;
     list-style-type: none;
 }
 
-.nav-link a{
-    padding: 0.8rem 1.4rem;  /* this creates the pill size around any word */
+.nav-link a {
+    padding: 0.8rem 1.4rem;
     border-radius: var(--radius-md);
     color: var(--text-primary);
     font-size: 1.4rem;
@@ -99,46 +113,84 @@ nav ul{
     text-decoration: none;
 }
 
-.nav-link a:hover{
-    background-color: #1a1a1a1f;
+.nav-link a:hover {
+    background-color: var(--bg-nav-hover);
 }
+
 .nav-link a:focus-visible {
     outline: 3px solid var(--border-strong);
     outline-offset: 2px;
 }
 
-/* Main */
+/* Hamburger button: visible on phones */
+.menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 4.4rem;
+    height: 4.4rem;
+    background-color: var(--bg-page);
+    border: 2px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+}
+
+.menu-toggle:focus-visible {
+    outline: 3px solid var(--border-strong);
+    outline-offset: 2px;
+}
+
+/* Header menu: closed by default on phones */
+#main-nav {
+    display: none;
+    width: 100%;
+    padding: 0;
+}
+
+#main-nav.open {
+    display: block;
+}
+
+#main-nav ul {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.4rem;
+    padding: 1rem 0;
+}
+
+#main-nav a {
+    display: block;            /* whole row is tappable */
+    padding: 1.2rem 1.4rem;
+}
+
+/* ==========================================================
+   Main and hero
+   ========================================================== */
 main {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
 }
 
-#hero-section {
-    height: auto;
-    padding: 8rem 0;
-}
-
-/* Hero */
 .hero-container {
-    min-height: 36.1rem;
     display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: 6.4rem;
+    grid-template-columns: 1fr;
+    gap: 2.4rem;
 }
 
 .hero-intro-container {
     text-align: left;
+    line-height: 1.5;
 }
 
 .hero-container h2 {
-    font-size: 4.8rem;
-    margin-bottom: 1rem;
+    font-size: 3.2rem;
+    margin: 0 0 1rem;
     color: var(--text-primary);
 }
 
 .hero-container h3 {
-    font-size: 2.4rem;
+    font-size: 2rem;
     font-weight: normal;
     color: var(--text-secondary);
     display: inline-block;
@@ -146,7 +198,7 @@ main {
 }
 
 .hero-container p {
-    margin: 1.875rem 0;
+    margin: 1.875rem 0 3.2rem;
     font-size: 1.6rem;
     font-weight: 400;
     color: var(--text-body);
@@ -158,28 +210,33 @@ main {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    justify-self: end;
-    font-size: 1.4rem;
-    border-radius: var(--radius-md);
+    justify-self: center;
     width: 100%;
-    min-height: 36rem;
-    max-width: 36rem;
+    max-width: 24rem;
+    border-radius: var(--radius-md);
 }
-.image-container img{
+
+.image-container img {
     width: 100%;
     height: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
     border-radius: 50%;
 }
-/* Buttons */
+
+/* ==========================================================
+   Buttons
+   ========================================================== */
 .btn-container {
     display: flex;
-    gap: 1rem;
+    flex-direction: column;
+    gap: 1.6rem;
 }
 
 .btn {
     padding: 0 2.4rem;
     border: 2px solid var(--border-strong);
-    font-size: 1.6rem;
+    font-size: 1.4rem;
     font-weight: bold;
     border-radius: var(--radius-sm);
     min-height: 4.4rem;
@@ -195,15 +252,18 @@ main {
     background-color: var(--bg-dark);
     color: var(--text-on-dark);
 }
+
 .btn-primary:hover {
     background-color: var(--bg-dark-hover);
     border-color: var(--bg-dark-hover);
 }
+
 .btn-secondary {
-    background-color:var(--bg-page);
+    background-color: var(--bg-page);
     color: var(--text-primary);
 }
-.btn-secondary:hover{
+
+.btn-secondary:hover {
     background-color: var(--bg-light-hover);
 }
 
@@ -212,31 +272,26 @@ main {
     outline-offset: 2px;
 }
 
-
-/* About */
-.grid{
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 2.4rem;
-    margin-top: 2rem;
-}
-#about, #skills, #projects{
-    padding: 8rem 0;
-    background-color: var(--bg-section,#e4e4e7);
+/* ==========================================================
+   Sections: shared styles
+   ========================================================== */
+#about,
+#projects {
+    background-color: var(--bg-section);
 }
 
 h2.title {
     margin-top: 0;
     line-height: 1.3;
     letter-spacing: 0.08rem;
-    font-size: 3.2rem;
+    font-size: 2.6rem;
 }
 
-p.text{
+p.text {
     color: var(--text-secondary);
 }
 
-p.first-para{
+p.first-para {
     line-height: 1.95rem;
     font-size: 1.3rem;
     margin-bottom: 0.2rem;
@@ -244,15 +299,22 @@ p.first-para{
     text-transform: uppercase;
 }
 
-p.sec-para{
+p.sec-para {
     line-height: 2.4rem;
     font-size: 1.6rem;
 }
 
-.about-grid-container {
+/* Grid: one column on phones */
+.grid {
     display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+    margin-top: 2rem;
 }
 
+/* ==========================================================
+   Cards
+   ========================================================== */
 .cards {
     height: auto;
     background-color: var(--bg-page);
@@ -260,12 +322,9 @@ p.sec-para{
     padding: 2.4rem;
     text-align: left;
     border: 1px solid var(--border-color);
-    transform: translateY(0px);
-    transition: all var(--transition);
-    
 }
 
-/* Para lang sa mga card na aangat */
+/* Only for cards that should lift (clickable cards) */
 .card-hover {
     box-shadow: var(--shadow-card);
     transition: transform var(--transition), box-shadow var(--transition);
@@ -276,33 +335,40 @@ p.sec-para{
     box-shadow: var(--shadow-card-hover);
 }
 
-.cards h3{
+.cards h3 {
     color: var(--text-primary);
     margin-bottom: 1.2rem;
-    font-size: 2.0rem;
+    font-size: 2rem;
 }
 
-.cards p{
+.cards p {
     line-height: 2.5rem;
     font-size: 1.5rem;
     color: var(--text-body);
     text-align: left;
 }
 
-#skills{
-    background-color: inherit;
+.cards span {
+    font-size: 2rem;
+    color: var(--text-primary);
+    line-height: 26px;
+    font-weight: bold;
 }
 
-#skills-grid{
-    grid-template-columns: repeat(5, 1fr);
+/* ==========================================================
+   Skills
+   ========================================================== */
+#skills-grid {
+    grid-template-columns: repeat(2, 1fr);
 }
-.skills-cards{
+
+.skills-cards {
     display: flex;
     flex-direction: column;
     gap: 0.8rem;
 }
 
-.skills-container .cards i{
+.skills-container .cards i {
     font-size: 3.2rem;
     color: var(--text-primary);
     width: 4rem;
@@ -314,20 +380,10 @@ p.sec-para{
     justify-content: center;
     align-items: center;
 }
-.skills-container .cards i:last-child{
-    font-size: 2.4rem;
-}
 
-.cards span{
-    font-size: 2rem;
-    color: var(--text-primary);
-    line-height: 26px;
-    font-weight: bold;
-}
-/*Pc is stand for Project Card*/
-
-/*Project */
-/* Project */
+/* ==========================================================
+   Projects  (pc = project card)
+   ========================================================== */
 .project-cards {
     display: flex;
     flex-direction: column;
@@ -348,7 +404,7 @@ p.sec-para{
 }
 
 .pc3 {
-    background-position: center top;
+    object-position: center top;
     filter: contrast(1.15) brightness(0.95) saturate(1.1);
 }
 
@@ -391,185 +447,157 @@ p.sec-para{
 .project-links {
     display: flex;
     gap: 1rem;
-    margin-top: auto;   /* itinutulak ang mga button sa ibaba */
+    margin-top: auto;          /* pushes the buttons to the bottom */
 }
-/* Contact */
 
- #contact {
-    padding: 8rem 0;
-    background-color: inherit;
- }
-.contact-container .title, .contact-container .text{
+/* ==========================================================
+   Contact
+   ========================================================== */
+.contact-container .title,
+.contact-container .text {
     text-align: center;
 }
-.contact-container .sec-para{
+
+.contact-container .sec-para {
     margin-bottom: 4rem;
 }
-.contact-cards > a{
+
+.contact-cards > a {
     text-decoration: none;
     display: flex;
     flex-direction: column;
     gap: 0.8rem;
     font-size: 2.4rem;
 }
+
 .contact-cards p {
     font-size: 1.6rem;
     color: var(--text-primary);
+    overflow-wrap: anywhere;   /* long email addresses can wrap */
 }
-/* Footer */
-#footer{
-   width: 100%;
-   background-color: var(--bg-section);
+
+/* ==========================================================
+   Footer
+   ========================================================== */
+#footer {
+    width: 100%;
+    background-color: var(--bg-section);
 }
-.inner-footer{
+
+.inner-footer {
     display: flex;
+    flex-direction: column;
     justify-content: space-between;
     align-items: center;
+    gap: 1.6rem;
     color: var(--text-primary);
     width: 100%;
     max-width: var(--container-width);
     margin: 0 auto;
-    padding: 3.2rem;
+    padding: 3.2rem 2rem;
+    text-align: center;
 }
 
-/* Hidden on desktop */
-.menu-toggle {
-    display: none;
-}
-
-@media(max-width: 768px){
-     
+/* ==========================================================
+   Tablet and desktop (768px and wider): only what CHANGES
+   Keep this block at the END of the file.
+   ========================================================== */
+@media (min-width: 768px) {
     .header-inner,
     .hero-container,
     .about-container,
     .skills-container,
     .projects-container,
     .contact-container {
-        padding: 0 2rem;        /* ito lang ang mahalagang linya rito */
+        padding-inline: 3.2rem;
     }
 
-    /*Header Section*/
+    /* Nav: hide the button, show the links in a row */
+    .menu-toggle {
+        display: none;
+    }
 
-    .header-inner{
-        align-items: center;
-        max-width: 100%;
+    #main-nav {
+        display: block;
         width: auto;
-        padding: 1rem 2rem;
+        padding: 1rem 0;
+    }
 
+    #main-nav ul {
+        flex-direction: row;
+        align-items: center;
+        gap: 0.8rem;
+        padding: 0;
     }
-    h1{
-        line-height: 20px;
-    }
-    #about, #skills, #projects,#hero-section, #contact{
-        padding: 4.8rem 0;
-    }
-    /*Hero Section*/
 
-    .hero-container{
-        min-height: 0;
-        grid-template-columns: 1fr;
-        padding: 0 2rem;
+    #main-nav a {
+        display: inline-block;
+        padding: 0.8rem 1.4rem;
+    }
+
+    /* Hero */
+    .hero-container {
+        grid-template-columns: 1.2fr 1fr;
+        gap: 6.4rem;
+        min-height: 36.1rem;
+    }
+
+    .hero-container h2 {
+        font-size: 4.8rem;
+        margin-top: 4.2rem;
+    }
+
+    .hero-container h3 {
+        font-size: 2.4rem;
+    }
+
+    .hero-container p {
+        margin-bottom: 1.875rem;
+    }
+
+    .image-container {
+        justify-self: end;
+        min-height: 36rem;
+        max-width: 36rem;
+    }
+
+    .btn-container {
+        flex-direction: row;
+        gap: 1rem;
+    }
+
+    .btn {
+        font-size: 1.6rem;
+    }
+
+    /* Sections and grids */
+    section {
+        padding: 8rem 0;
+    }
+
+    h2.title {
+        font-size: 3.2rem;
+    }
+
+    .grid {
+        grid-template-columns: repeat(3, 1fr);
         gap: 2.4rem;
     }
 
-    .image-container{
-        justify-self: center;
-        min-height: 0;
-        max-width: 24rem;
-    }
-    .hero-intro-container{
-        line-height: 1.5;
-    }
-    .hero-container p{
-        font-size: 1.6rem;
-        line-height: 2.4rem;
-        margin-bottom: 3.2rem;
-    }
-    .hero-container h2{
-        font-size: 3.2rem;
-        margin: 0;
-     }
-     .hero-container h3{
-        font-size: 2rem;
-     }
-     .btn-container{
-        flex-direction: column;
-        gap: 1.6rem;
-     }
-     .btn{
-        font-size: 1.4rem       ;
-     }
-     
-     /* About Section */
-     h2.title{
-        font-size: 2.6rem;
-     }
-     .about-container .grid, #project-grid, .grid {
-        grid-template-columns: 1fr;
-        gap: 1.6rem;
-     }
-     /*Sklls Section*/
-
-     #skills-grid{
-        grid-template-columns: repeat(2, 1fr);
-     }
-     /*Footer Section*/
-     .inner-footer{
-        flex-direction: column;
-        gap: 1.6rem;
-     }
-
-     /*for hamburger menu*/
-     .header-inner{
-        height: auto;
-        min-height: 7.2rem; /* Adjust the height to accommodate the menu when open */
-        flex-wrap: wrap;
-        padding: 1rem 2rem;
+    #skills-grid {
+        grid-template-columns: repeat(3, 1fr);
     }
 
-    .menu-toggle{
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 4.4rem;
-        height: 4.4rem;
-        background-color: #fff;
-        border: 2px solid #1a1a1a;
-        border-radius: 0.6rem;
-        cursor: pointer;
-    }
-    
-    .menu-toggle:focus-visible {
-        outline: 3px solid #1a1a1a;
-        outline-offset: 2px;
-    }
-
-    /*Menu is closed by default, full  below the logo and button*/
-
-    #main-nav{
-        display: none;
-        width: 100%;
-        padding: 0;
-    }
-    #main-nav.open{
-        display: block;
-    }
-
-    #main-nav ul{
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0.4rem;
-        padding: 1rem 0;
-
-    }
-    #main-nav a{
-        display: block; /* the whole row is tappable */
-        padding: 1.2rem 1.4rem;
+    /* Footer */
+    .inner-footer {
+        flex-direction: row;
+        padding: 3.2rem;
+        text-align: left;
     }
 }
 
-
-
-@media(max-width: 768px){
-    
+@media (min-width: 1024px) {
+    #skills-grid {
+        grid-template-columns: repeat(5, 1fr);
+    }
 }
