@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker Dashboard</title>
+    <link rel="stylesheet" href="./styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <h1>Spendly</h1>
+
+        <div class="header-controls">
+                <img src="./pic2.jpg" alt="User-Account Profile Picture" width="40px" class="main-avatar">
+
+                <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" ariacontrols="main-nav">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                        <path d="M4 7h16M4 12h16M4 17h16"/>
+                    </svg>
+                </button>  
+        </div>
+        <nav class="nav-links"  id="main-nav" aria-label="Main">
+                    <ul>
+                        <li><a class="nav-link" href="#overview" >Overview</a></li>
+                        <li><a class="nav-link" href="#transactions">Transactions</a></li>
+                        <li><a class="nav-link" href="#budgets">Budgets</a></li>
+                        <li><a class="nav-link" href="#settings">Settings</a></li>
+                    </ul>
+        </nav>
+    </header>
+    <main id="app">
+        
+        <div id="overview">
+            <h2>Overview</h2>
+            <input type="text" id="search" placeholder="Search transactions">
+        </div>
+
+        <section id="summary">
+            <div class="cards">
+                <div class="card">
+                    <p class="text-balance">Balance</p>
+                    <p class="value">[$0,000.00]</p>
+                    <p class="note">[+0.0% vs last month]</p>
+                </div>
+                <div class="card">
+                    <p class="text-balance">Balance</p>
+                    <p class="value">[$0,000.00]</p>
+                    <p class="note">[+0.0% vs last month]</p>
+                </div>
+                <div class="card">
+                    <p class="text-balance">Balance</p>
+                    <p class="value">[$0,000.00]</p>
+                    <p class="note">[+0.0% vs last month]</p>
+                </div>
+                <div class="card">
+                    <p class="text-balance">Balance</p>
+                    <p class="value">[$0,000.00]</p>
+                    <p class="note">[+0.0% vs last month]</p>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+<script src="./script.js"></script>
+</html>

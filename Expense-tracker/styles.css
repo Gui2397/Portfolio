@@ -1,0 +1,177 @@
+:root {
+    /* Text */
+    --text-primary: #1a1a1a;
+    --text-secondary: #52525b;
+    --text-body: #3f3f46;
+    --text-on-dark: #fff;
+
+    /* Backgrounds */
+    --bg-page: #fff;
+    --bg-section: #f4f4f4;
+    --bg-dark: #1a1a1a;
+    --bg-dark-hover: #3f3f46;
+    --bg-light-hover: #e4e4e7;
+    --bg-nav-hover: #1a1a1a1f;
+
+    /* Borders */
+    --border-strong: #1a1a1a;
+    --border-color: #d4d4d8;
+    --border-muted: #a1a1aa;
+    --border-dashed: #8a8a92;
+
+    /* Shape and effects */
+    --radius-sm: 0.6rem;
+    --radius-md: 0.8rem;
+    --shadow-card: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --shadow-card-hover: 0 6px 8px rgba(0, 0, 0, 0.15);
+    --transition: 0.3s ease;
+
+}
+
+/* ==========================================================
+   Reset and base (mobile-first: these are the PHONE styles)
+   ========================================================== */
+
+*, *::before, *::after {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 62.5%;
+    scroll-behavior: smooth;
+}
+
+body{
+    font-family: "Inter", sans-serif;
+    font-size: 1.6rem;
+    line-height: 1.5;
+}
+
+header{
+    display: flex;
+    flex-wrap: wrap;
+    min-height: 7.2rem;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+}
+
+h1 {
+    color: var(--text-primary);
+    font-size: 2rem;
+    line-height: 1.3;
+}
+
+.header-controls{
+    display: flex;
+    gap: 1.6rem;
+}
+
+.header-controls img{
+    border-radius: 50%;
+    width: 4.4rem;
+    height: 4.4rem;
+}
+/* Hamburger button: visible on phones */
+.menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 4.4rem;
+    height: 4.4rem;
+    background-color: var(--bg-page);
+    border: 2px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+}
+
+.menu-toggle:focus-visible {
+    outline: 3px solid var(--border-strong);
+    outline-offset: 2px;
+}
+
+/* Header menu: closed by default on phones */
+#main-nav {
+    display: none;
+    width: 100%;
+    padding: 0;
+}
+
+#main-nav.open {
+    display: block;
+}
+
+#main-nav ul {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.4rem;
+    padding: 1rem 0;
+    margin-top: 1rem;
+    list-style-type: none;
+    background-color: var(--bg-section);
+    border-radius: var(--radius-md);
+}
+
+#main-nav a {
+    display: block;            /* whole row is tappable */
+    padding: 1.2rem 1.4rem;
+    text-decoration: none;
+    color: var(--text-primary);
+}
+
+
+main{
+    display: flex;
+    flex-direction: column;
+    padding: 2rem;
+    background-color: var(--bg-section);
+}
+#overview{
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    text-align: left;
+}
+#overview h2{
+    font-size: 2.8rem;
+    color: var(--text-primary);
+}
+input#search{
+    padding: 0 1.4rem;
+    min-height: 4.4rem;
+    max-width: 100%;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-muted);
+    font-size: 1.5rem;
+    color: var(--text-primary);
+}
+.cards{
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+    margin-top: 1.6rem;
+}
+.card{
+    background-color: var(--bg-page);
+    border-radius: var(--radius-md);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+.card .text-balance{
+    text-transform: uppercase;
+    font-size: 1.3rem;
+    color: var(--text-secondary);
+    letter-spacing: 0.06em;
+}
+.card .value{
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+.card .note{
+    color: var(--text-secondary);
+}
