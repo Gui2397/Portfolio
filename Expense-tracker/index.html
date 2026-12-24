@@ -33,30 +33,31 @@
         
         <div id="overview">
             <h2>Overview</h2>
-            <input type="text" id="search" placeholder="Search transactions">
+            <p>Your money summary for December 2026</p>
+            <input type="search" id="search-input" placeholder="Search transactions" autocomplete="off">
         </div>
 
         <section id="summary">
             <div class="cards">
                 <div class="card">
                     <p class="text-balance">Balance</p>
-                    <p class="value">[$0,000.00]</p>
-                    <p class="note">[+0.0% vs last month]</p>
+                    <p class="value">₱48,250.00</p>
+                    <p class="note">Available across all accounts</p>
                 </div>
                 <div class="card">
                     <p class="text-balance">Income</p>
-                    <p class="value">[$0,000.00]</p>
-                    <p class="note">[+0.0% vs last month]</p>
+                    <p class="value">₱65,000.00</p>
+                    <p class="note">+4.2% vs last month</p>
                 </div>
                 <div class="card">
                     <p class="text-balance">Expenses</p>
-                    <p class="value">[$0,000.00]</p>
-                    <p class="note">[+0.0% vs last month]</p>
+                    <p class="value">₱16,750.00</p>
+                    <p class="note">-3.1% vs last month</p>
                 </div>
                 <div class="card">
                     <p class="text-balance">Savings</p>
-                    <p class="value">[$0,000.00]</p>
-                    <p class="note">[+0.0% vs last month]</p>
+                    <p class="value">₱12,000.00</p>
+                    <p class="note">+8.5% vs last month</p>
                 </div>
             </div>
         </section>
@@ -68,11 +69,38 @@
                 </div>
             </div>
             <div class="card">
-                <h3>By Category</h3>
+                <h3>Budgets by category</h3>
                 <div class="chart">
-                    <span>Chart placeholder(donut or list)</span>
+                    <ul>
+                        <li>
+                            <label for="food">Food
+                                <progress id="food"></progress>
+                                ₱6,000 of ₱8,000
+                            </label>
+                        </li>
+                        <li>
+                            <label for="transport">Transport
+                                <progress id="transport"></progress>
+                                ₱1,800 of ₱3,000
+                            </label>
+                        </li>
+                        <li>
+                            <label for="utilities">Utilities
+                                <progress id="utilities"></progress>
+                                ₱3,120 of ₱4,000
+                            </label>
+                        </li>
+                        <li>
+                            <label for="educ">Others
+                                <progress id="educ"></progress>
+                                ₱4,931 of ₱6,000
+                            </label>
+                        </li>
+                    </ul>
+    
                 </div>
             </div>
+
         </div>
         
     </main>

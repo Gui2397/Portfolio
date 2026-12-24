@@ -140,7 +140,7 @@ main{
     font-size: 2.8rem;
     color: var(--text-primary);
 }
-input#search{
+input#search-input{
     padding: 0 1.4rem;
     min-height: 4.4rem;
     max-width: 100%;
@@ -183,7 +183,7 @@ input#search{
 
 /*Grid Section*/
 
-.card .chart{
+.card:first-of-type .chart{
     height: 26rem;
     background-color: var(--bg-light-hover);
     border-radius: var(--radius-md);
@@ -193,4 +193,11 @@ input#search{
     align-items: center;
     color: var(--text-secondary);
     font-size: 1.4rem;
+}
+
+.chart ul{
+    list-style-type: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
 }
