@@ -62,45 +62,91 @@
             </div>
         </section>
         <div class="cards">  
-            <div class="card">
+            <div class="card" id="spending-overview">
                 <h3>Spending Overview</h3>
-                <div class="chart">
+                <div class="chart spending-chart">
                     <span>Chart placeholder (line or bar)</span>
                 </div>
             </div>
-            <div class="card">
+            <div class="card" id="budget">
                 <h3>Budgets by category</h3>
-                <div class="chart">
+                <div class="chart budget-chart">
                     <ul>
                         <li>
-                            <label for="food">Food
-                                <progress id="food"></progress>
-                                ₱6,000 of ₱8,000
+                            <label for="budget-food">
+                                <span>Food</span>
+                                <span>₱6,000 of ₱8,000</span> 
                             </label>
+                            <progress id="budget-food" value="6000" max="8000"></progress>
                         </li>
                         <li>
-                            <label for="transport">Transport
-                                <progress id="transport"></progress>
-                                ₱1,800 of ₱3,000
+                            <label for="budget-transport">
+                                <span>Transport</span>
+                                <span>₱1,800 of ₱3,000</span>
                             </label>
+                                <progress id="budget-transport" value="1800" max="3000"></progress>
+                            
                         </li>
                         <li>
-                            <label for="utilities">Utilities
-                                <progress id="utilities"></progress>
-                                ₱3,120 of ₱4,000
+                            <label for="budget-utilities">
+                                <span>Utilities</span>
+                                <span>₱3,120 of ₱4,000</span>
                             </label>
+                            <progress id="budget-utilities" value="3120" max="4000"></progress>
                         </li>
                         <li>
-                            <label for="educ">Others
-                                <progress id="educ"></progress>
-                                ₱4,931 of ₱6,000
+                            <label for="budget-educ">
+                                <span>Education</span>
+                                <span>₱899 of ₱2,000</span>
                             </label>
+                            <progress id="budget-educ" value="899" max="2000"></progress>
+                        </li>
+                        <li>
+                            <label for="budget-others">
+                                <span>Others</span>
+                                <span>₱4,931 of ₱6,000</span>
+                            </label>
+                            <progress id="budget-others" value="4931" max="6000"></progress>
                         </li>
                     </ul>
     
                 </div>
             </div>
+            <section id="transactions" class="transactions card" aria-labelledby="transactions-heading">
+                <div class="transaction-header">
+                    <h3 id="transactions-heading">Recent Transactions</h3>
+                    <a href="#transactions">View all</a>
+                </div>
 
+                <div class="table-wrapper">
+                    <table>
+                        <caption class="sr-only">Your five most recent transactions</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Date</th>
+                                <th scope="col">Description</th>
+                                <th scope="col">Category</th>
+                                <th scope="col" class="num">Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><time datetime="2026-12-23">Dec 23, 2026</time></td>
+                                <td>Grocery shopping</td>
+                                <td>Food</td>
+                                <td class="num">-₱2,340.50</td>
+                            </tr>
+                            <tr>
+                                <td><time datetime="2026-12-22">Dec 22, 2026</time></td>
+                                <td>Monthly salary</td>
+                                <td>Income</td>
+                                <td class="num">+₱32,500.00</td>
+                            </tr>
+                            <!-- ...at ang tatlo pang hilera -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
         </div>
         
     </main>
