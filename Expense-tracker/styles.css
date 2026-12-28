@@ -183,7 +183,7 @@ input#search-input{
 
 /*Grid Section*/
 
-.card:first-of-type .chart{
+.card .spending-chart{
     height: 26rem;
     background-color: var(--bg-light-hover);
     border-radius: var(--radius-md);
@@ -237,7 +237,7 @@ progress{
 }
 
 .table-wrapper{
-    overflow-x: scroll;
+    overflow-x: scroll; /*para maging scrollable yung container horizontally*/
 }
 
 .transactions table{
@@ -272,7 +272,7 @@ td{
     font-size: 1.5rem;
 }
 .transactions td:first-child{
-    white-space: nowrap;
+    white-space: nowrap; /*use para hindi mag wrapped yung date text*/
 }
 
 .transactions tbody tr:last-child td{
@@ -282,4 +282,9 @@ td{
     padding: 0.25rem 1rem;
     border: 1px solid var(--border-color);
     border-radius: var(--radius-sm);
+}
+
+
+@media (min-width: 768px){
+    
 }

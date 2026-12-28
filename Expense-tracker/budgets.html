@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budgets</title>
+    <link rel="stylesheet" href="./styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <h1>Spendly</h1>
+
+        <div class="header-controls">
+                <img src="./pic2.jpg" alt="User-Account Profile Picture" width="40px" class="main-avatar">
+
+                <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" ariacontrols="main-nav">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                        <path d="M4 7h16M4 12h16M4 17h16"/>
+                    </svg>
+                </button>  
+        </div>
+        <nav class="nav-links"  id="main-nav" aria-label="Main">
+                    <ul>
+                        <li><a class="nav-link" href="./index.html" >Overview</a></li>
+                        <li><a class="nav-link" href="./transactions.html" target="_self">Transactions</a></li>
+                        <li><a class="nav-link" href="./budgets.html">Budgets</a></li>
+                        <li><a class="nav-link" href="#settings">Settings</a></li> <!--Wala pa itong sariling page-->
+                    </ul>
+        </nav>
+    </header>
+    <div class="cards">
+        <div class="card" id="budgets">
+                <h3>Budgets by category</h3>
+                <div class="chart budget-chart">
+                    <ul>
+                        <li>
+                            <label for="budget-food">
+                                <span>Food</span>
+                                <span>₱6,000 of ₱8,000</span> 
+                            </label>
+                            <progress id="budget-food" value="6000" max="8000"></progress>
+                        </li>
+                        <li>
+                            <label for="budget-transport">
+                                <span>Transport</span>
+                                <span>₱1,800 of ₱3,000</span>
+                            </label>
+                                <progress id="budget-transport" value="1800" max="3000"></progress>
+                            
+                        </li>
+                        <li>
+                            <label for="budget-utilities">
+                                <span>Utilities</span>
+                                <span>₱3,120 of ₱4,000</span>
+                            </label>
+                            <progress id="budget-utilities" value="3120" max="4000"></progress>
+                        </li>
+                        <li>
+                            <label for="budget-educ">
+                                <span>Education</span>
+                                <span>₱899 of ₱2,000</span>
+                            </label>
+                            <progress id="budget-educ" value="899" max="2000"></progress>
+                        </li>
+                        <li>
+                            <label for="budget-others">
+                                <span>Others</span>
+                                <span>₱4,931 of ₱6,000</span>
+                            </label>
+                            <progress id="budget-others" value="4931" max="6000"></progress>
+                        </li>
+                    </ul>
+    
+                </div>
+        </div>
+    </div>
+</body>
+<script src="./script.js"></script>
+</html>

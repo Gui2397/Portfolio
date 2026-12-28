@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>transactions</title>
+    <link rel="stylesheet" href="./styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900" rel="stylesheet"><link rel="stylesheet" href="">
+</head>
+    <body>
+        <header>
+            <h1>Spendly</h1>
+
+            <div class="header-controls">
+                    <img src="./pic2.jpg" alt="User-Account Profile Picture" width="40px" class="main-avatar">
+
+                    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" ariacontrols="main-nav">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                            <path d="M4 7h16M4 12h16M4 17h16"/>
+                        </svg>
+                    </button>  
+            </div>
+            <nav class="nav-links"  id="main-nav" aria-label="Main">
+                        <ul>
+                            <li><a class="nav-link" href="./index.html">Overview</a></li>
+                            <li><a class="nav-link" href="./transactions.html">Transactions</a></li>
+                            <li><a class="nav-link" href="./budgets.html">Budgets</a></li>
+                            <li><a class="nav-link" href="#settings">Settings</a></li> <!--Wala pa itong sariling page-->
+                        </ul>
+            </nav>
+        </header>
+        <div class="cards">
+            <section id="transactions" class="transactions card" aria-labelledby="transactions-heading">
+                <!--header container na naka flex-->
+                <div class="transaction-header">
+                    <h3 id="transactions-heading">Recent Transactions</h3>
+                    <a href="#transactions">View all</a>
+                </div>
+
+                <div class="table-wrapper"> <!--Eto yung scrollable container para sa table-->
+                    <table>
+                        <caption class="sr-only">Your five most recent transactions</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Date</th>
+                                <th scope="col">Description</th>
+                                <th scope="col">Category</th>
+                                <th scope="col" class="num">Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><time datetime="2026-12-23">Dec 23, 2026</time></td>
+                                <td>Grocery shopping</td>
+                                <td><span class="category">Food</span></td>
+                                <td class="num">-₱2,340.50</td>
+                            </tr>
+                            <tr>
+                                <td><time datetime="2026-12-22">Dec 22, 2026</time></td>
+                                <td>Monthly salary</td>
+                                <td><span class="category">Income</span></td>
+                                <td class="num">+₱32,500.00</td>
+                            </tr>
+                            <tr>
+                                <td><time datetime="2026-12-21">Dec 21, 2026</time></td>
+                                <td>Jeepney and Tricycle fare</td>
+                                <td><span class="category">Transportation</span></td>
+                                <td class="num">-₱180.00</td>
+                            </tr>
+                            <tr>
+                                <td><time datetime="2026-12-20">Dec 20, 2026</time></td>
+                                <td>Electric Bill</td>
+                                <td><span class="category">Utilities</span></td>
+                                <td class="num">-₱3,120.00</td>
+                            </tr>
+                            <tr>
+                                <td><time datetime="2026-12-19">Dec 19, 2026</time></td>
+                                <td>Online course subscription</td>
+                                <td><span class="category">Education</span></td>
+                                <td class="num">-₱899.00</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </body>
+    <script src="./script.js"></script>
+</html>

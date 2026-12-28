@@ -23,9 +23,9 @@
         <nav class="nav-links"  id="main-nav" aria-label="Main">
                     <ul>
                         <li><a class="nav-link" href="#overview" >Overview</a></li>
-                        <li><a class="nav-link" href="#transactions">Transactions</a></li>
-                        <li><a class="nav-link" href="#budgets">Budgets</a></li>
-                        <li><a class="nav-link" href="#settings">Settings</a></li>
+                        <li><a class="nav-link" href="./transactions.html" target="_self">Transactions</a></li>
+                        <li><a class="nav-link" href="./budgets.html">Budgets</a></li>
+                        <li><a class="nav-link" href="#settings">Settings</a></li> <!--Wala pa itong sariling page-->
                     </ul>
         </nav>
     </header>
@@ -68,7 +68,7 @@
                     <span>Chart placeholder (line or bar)</span>
                 </div>
             </div>
-            <div class="card" id="budget">
+            <div class="card" id="budgets">
                 <h3>Budgets by category</h3>
                 <div class="chart budget-chart">
                     <ul>
@@ -113,12 +113,13 @@
                 </div>
             </div>
             <section id="transactions" class="transactions card" aria-labelledby="transactions-heading">
+                <!--header container na naka flex-->
                 <div class="transaction-header">
                     <h3 id="transactions-heading">Recent Transactions</h3>
                     <a href="#transactions">View all</a>
                 </div>
 
-                <div class="table-wrapper">
+                <div class="table-wrapper"> <!--Eto yung scrollable container para sa table-->
                     <table>
                         <caption class="sr-only">Your five most recent transactions</caption>
                         <thead>
