@@ -286,5 +286,60 @@ td{
 
 
 @media (min-width: 768px){
+    .app-shell{
+        display: grid;
+        grid-template-columns: 240px minmax(0, 1fr);
+        grid-template-areas: "side main";
+        min-height: 100vh;
+    }
+    header{
+        grid-area: side;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        align-items: start;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        gap: 2.4rem;
+        padding: 2.4rem 1.6rem;
+        background-color: var(--bg-page);
+        border-right: 1px solid var(--border-color);
+    }
     
+    main{
+        grid-area: main;
+        padding: 3.2rem;
+    }
+
+    /*Alising yung hamburger sa desktop, nav ay makikita palagi*/
+    .menu-toggle {
+        display: none;
+    }
+    
+    #main-nav{
+        display: block;
+    }
+
+    #main-nav ul{
+        margin-top: 0;
+        padding: 0;
+        background-color: transparent;
+    }
+
+    #main-nav a{
+        padding-left: 0;
+    }
+
+    .header-controls{
+        order: 3;
+    }
+
+    #overview{
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        background-color: var(--bg-page);
+    }
+
 }
