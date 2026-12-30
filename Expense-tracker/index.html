@@ -30,9 +30,7 @@
                         </ul>
             </nav>
         </header>
-        <main id="app">
-            
-            <div id="overview">
+        <div id="overview">
                 <div class="overview-content">
                     <h2>Overview</h2>
                     <p>Your money summary for December 2026</p>
@@ -47,7 +45,7 @@
                     >
                 </div>
             </div>
-
+        <main id="app">
             <section id="summary">
                 <div class="cards cards-summary">
                     <div class="card">
@@ -72,55 +70,58 @@
                     </div>
                 </div>
             </section>
-            <div class="cards cards-main">  
-                <div class="card" id="spending-overview">
-                    <h3>Spending Overview</h3>
-                    <div class="chart spending-chart">
-                        <span>Chart placeholder (line or bar)</span>
+            <div class="cards cards-main">
+                <div class="financial-overview">
+                    <div class="card" id="spending-overview">
+                        <h3>Spending Overview</h3>
+                        <div class="chart spending-chart">
+                            <span>Chart placeholder (line or bar)</span>
+                        </div>
+                        <p>Weekly spending for December 2026</p>
                     </div>
-                </div>
-                <div class="card" id="budgets">
-                    <h3>Budgets by category</h3>
-                    <div class="chart budget-chart">
-                        <ul>
-                            <li>
-                                <label for="budget-food">
-                                    <span>Food</span>
-                                    <span>₱6,000 of ₱8,000</span> 
-                                </label>
-                                <progress id="budget-food" value="6000" max="8000"></progress>
-                            </li>
-                            <li>
-                                <label for="budget-transport">
-                                    <span>Transport</span>
-                                    <span>₱1,800 of ₱3,000</span>
-                                </label>
-                                    <progress id="budget-transport" value="1800" max="3000"></progress>
-                                
-                            </li>
-                            <li>
-                                <label for="budget-utilities">
-                                    <span>Utilities</span>
-                                    <span>₱3,120 of ₱4,000</span>
-                                </label>
-                                <progress id="budget-utilities" value="3120" max="4000"></progress>
-                            </li>
-                            <li>
-                                <label for="budget-educ">
-                                    <span>Education</span>
-                                    <span>₱899 of ₱2,000</span>
-                                </label>
-                                <progress id="budget-educ" value="899" max="2000"></progress>
-                            </li>
-                            <li>
-                                <label for="budget-others">
-                                    <span>Others</span>
-                                    <span>₱4,931 of ₱6,000</span>
-                                </label>
-                                <progress id="budget-others" value="4931" max="6000"></progress>
-                            </li>
-                        </ul>
-        
+                    <div class="card" id="budgets">
+                        <h3>Budgets by category</h3>
+                        <div class="chart budget-chart">
+                            <ul>
+                                <li>
+                                    <label for="budget-food">
+                                        <span>Food</span>
+                                        <span>₱6,000 of ₱8,000</span> 
+                                    </label>
+                                    <progress id="budget-food" value="6000" max="8000"></progress>
+                                </li>
+                                <li>
+                                    <label for="budget-transport">
+                                        <span>Transport</span>
+                                        <span>₱1,800 of ₱3,000</span>
+                                    </label>
+                                        <progress id="budget-transport" value="1800" max="3000"></progress>
+                                    
+                                </li>
+                                <li>
+                                    <label for="budget-utilities">
+                                        <span>Utilities</span>
+                                        <span>₱3,120 of ₱4,000</span>
+                                    </label>
+                                    <progress id="budget-utilities" value="3120" max="4000"></progress>
+                                </li>
+                                <li>
+                                    <label for="budget-educ">
+                                        <span>Education</span>
+                                        <span>₱899 of ₱2,000</span>
+                                    </label>
+                                    <progress id="budget-educ" value="899" max="2000"></progress>
+                                </li>
+                                <li>
+                                    <label for="budget-others">
+                                        <span>Others</span>
+                                        <span>₱4,931 of ₱6,000</span>
+                                    </label>
+                                    <progress id="budget-others" value="4931" max="6000"></progress>
+                                </li>
+                            </ul>
+            
+                        </div>
                     </div>
                 </div>
                 <section id="transactions" class="transactions card" aria-labelledby="transactions-heading">

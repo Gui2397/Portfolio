@@ -134,6 +134,8 @@ main{
     display: flex;
     flex-direction: column;
     gap: 1.2rem;
+    padding: 2rem;
+    background-color: var(--bg-section);
     text-align: left;
 }
 #overview h2{
@@ -152,7 +154,7 @@ input#search-input{
 
 
 .cards{
-     display: grid;
+    display: grid;
     grid-template-columns: minmax(35.0rem, 1fr);
     gap: 1.6rem;
 }
@@ -191,8 +193,12 @@ input#search-input{
     display: flex;
     justify-content: center;
     align-items: center;
-    color: var(--text-secondary);
+    
+}
+
+#spending-overview, .card .spending-chart{
     font-size: 1.4rem;
+    color: var(--text-secondary);
 }
 
 .chart ul{
@@ -201,7 +207,7 @@ input#search-input{
     flex-direction: column;
     gap: 0.8rem;
 }
-#budget h3{
+#budgets h3{
     font-weight: 400;
     line-height: 3rem;
 }
@@ -242,7 +248,6 @@ progress{
 
 .transactions table{
     border-collapse: collapse;
-    height: 42.9rem;
     width: 100%;
     min-width: 52rem;
 }
@@ -289,11 +294,26 @@ td{
     .app-shell{
         display: grid;
         grid-template-columns: 240px minmax(0, 1fr);
-        grid-template-areas: "side main";
+        grid-template-areas: "side top"
+        "side main"
+        ;
         min-height: 100vh;
+        row-gap: 2.4rem;
+        background-color: var(--bg-section);
     }
     header{
         grid-area: side;
+    }
+
+    #overview{
+        grid-area: top;
+    }
+
+    main{
+        grid-area: main;
+    }
+
+    header{
         position: sticky;
         top: 0;
         height: 100vh;
@@ -308,8 +328,8 @@ td{
     }
     
     main{
-        grid-area: main;
         padding: 3.2rem;
+        padding-top: 0;
     }
 
     /*Alising yung hamburger sa desktop, nav ay makikita palagi*/
@@ -339,7 +359,34 @@ td{
         display: flex;
         flex-direction: row;
         justify-content: space-between;
+        align-items: center;
         background-color: var(--bg-page);
+        position: sticky;
+        top: 0;
+    }
+    #overview p{
+        font-size: 1.4rem;
+        color: var(--text-secondary);
+    }
+
+    /*cards*/
+
+    .cards-summary{
+        grid-template-columns: repeat(4, 1fr);
+    }
+    
+
+    /*financial overview cards*/
+
+    .financial-overview{
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        column-gap: 2.4rem;
+    }
+
+    /*Recent Transact Card*/
+    .table-wrapper{
+        overflow: auto;
     }
 
 }
