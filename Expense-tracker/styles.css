@@ -74,6 +74,7 @@ h1, h3 {
     width: 4.4rem;
     height: 4.4rem;
 }
+
 /* Hamburger button: visible on phones */
 .menu-toggle {
     display: flex;
@@ -137,7 +138,13 @@ main{
     padding: 2rem;
     background-color: var(--bg-section);
     text-align: left;
+    position: relative;
+
 }
+#overview img{
+    display: none;
+}
+
 #overview h2{
     font-size: 2.8rem;
     color: var(--text-primary);
@@ -145,6 +152,7 @@ main{
 input#search-input{
     padding: 0 1.4rem;
     min-height: 4.4rem;
+    width: 100%;
     max-width: 100%;
     border-radius: var(--radius-md);
     border: 1px solid var(--border-muted);
@@ -155,7 +163,7 @@ input#search-input{
 
 .cards{
     display: grid;
-    grid-template-columns: minmax(35.0rem, 1fr);
+    grid-template-columns: 1fr;
     gap: 1.6rem;
 }
 .card{
@@ -163,8 +171,7 @@ input#search-input{
     border-radius: var(--radius-md);
     border: 1px solid var(--border-color);
     padding: 2rem;
-    display: flex;
-    flex-direction: column;
+    display: grid;
     gap: 0.8rem;
 }
 .card .text-balance{
@@ -326,7 +333,9 @@ td{
         background-color: var(--bg-page);
         border-right: 1px solid var(--border-color);
     }
-    
+     .header-controls img{
+        display: none;
+    }
     main{
         padding: 3.2rem;
         padding-top: 0;
@@ -364,9 +373,19 @@ td{
         position: sticky;
         top: 0;
     }
+    #overview img{
+        display: block;
+        border-radius: 50%;
+    }
     #overview p{
         font-size: 1.4rem;
         color: var(--text-secondary);
+    }
+    .overview-search{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 1.6rem;
     }
 
     /*cards*/
@@ -388,5 +407,7 @@ td{
     .table-wrapper{
         overflow: auto;
     }
+
+   
 
 }
